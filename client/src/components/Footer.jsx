@@ -43,7 +43,11 @@ const COLUMNS = [
 export function Footer() {
   const lenis = useLenis();
   const { user } = useAuth();
-  const toTop = () => (lenis ? lenis.scrollTo(0, { duration: 1.8 }) : window.scrollTo({ top: 0, behavior: 'smooth' }));
+  const toTop = () => {
+    const instant = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (lenis) lenis.scrollTo(0, instant ? { immediate: true } : { duration: 1.8 });
+    else window.scrollTo({ top: 0, behavior: instant ? 'auto' : 'smooth' });
+  };
 
   return (
     <footer className="relative mt-40 border-t border-line bg-ink-3/50">
