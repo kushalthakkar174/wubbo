@@ -1,12 +1,45 @@
-# Wubbo
+<p align="center">
+  <img src="docs/banner.svg" alt="Wubbo: live shows, your seat" width="100%" />
+</p>
 
-**Live show booking with real seat maps, QR e-tickets and an admin dashboard.**
+<p align="center">
+  <img alt="React 19" src="https://img.shields.io/badge/React_19-1c1b19?style=flat-square&logo=react&logoColor=61DAFB" />
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-1c1b19?style=flat-square&logo=vite&logoColor=9B7BFF" />
+  <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind_CSS_4-1c1b19?style=flat-square&logo=tailwindcss&logoColor=38BDF8" />
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-1c1b19?style=flat-square&logo=javascript&logoColor=F7DF1E" />
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-1c1b19?style=flat-square&logo=nodedotjs&logoColor=5FA04E" />
+  <img alt="Express 5" src="https://img.shields.io/badge/Express_5-1c1b19?style=flat-square&logo=express&logoColor=white" />
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-1c1b19?style=flat-square&logo=postgresql&logoColor=6E9FE6" />
+</p>
+
+<p align="center">
+  <b>Live show booking with real seat maps, QR e-tickets and an admin dashboard.</b>
+</p>
+
+---
 
 Wubbo is a full-stack ticketing app for gigs, comedy, theatre and club nights. Browse shows, pick the exact seats you want on a live seat map, check out, and walk in with a QR code that staff scan at the door.
 
-Built with **React**, **Node.js / Express**, **PostgreSQL** and **Tailwind CSS**.
+<p align="center">
+  <img src="docs/screenshots/home.webp" alt="Wubbo home page" width="100%" />
+</p>
 
----
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/seats.webp" alt="Live seat map with two seats picked" /><p align="center"><sub>Live seat map: price tiers, aisles, taken seats</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/ticket.webp" alt="E-ticket with QR code" /><p align="center"><sub>E-ticket with QR code, print and calendar export</sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/shows.webp" alt="Browse shows with filters" /><p align="center"><sub>Browse with search, date, city and category filters</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/show.webp" alt="Show detail page" /><p align="center"><sub>Show page with schedule, venue and availability</sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/admin.webp" alt="Admin dashboard" /><p align="center"><sub>Admin dashboard: revenue, trends, categories</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/mobile.webp" alt="Mobile layout" /><p align="center"><sub>Fully responsive, tap-sized seats on phones</sub></p></td>
+  </tr>
+</table>
 
 ## Features
 
@@ -27,10 +60,12 @@ Built with **React**, **Node.js / Express**, **PostgreSQL** and **Tailwind CSS**
 - Door check-in: type a code or scan the QR with the device camera; flags duplicate and cancelled tickets
 
 **Design**
-- Dark, editorial UI with Unbounded, Manrope and Geist Mono
+- Calm, minimal UI: stone paper background, charcoal type, one terracotta accent, hairline borders
+- Unbounded, Manrope and Geist Mono type
 - Smooth scrolling (Lenis), page transitions and scroll reveals (Motion)
 - Generative SVG poster art per show, so there are no stock photos or hot-linked images
-- Custom Wubbo mark: an admit-one ticket punched through by a "W" drawn as a sound wave
+- Custom Wubbo mark: a scalloped badge with a smiling face whose mouth draws a "w"
+- Responsive down to small phones; the seat map scrolls sideways there instead of shrinking seats
 
 ## How double-booking is prevented
 
@@ -41,6 +76,7 @@ Seats live in `booking_seats` with the primary key `(show_id, seat)`, so the dat
 | Layer | Tools |
 | --- | --- |
 | Frontend | React 19, React Router 7, Vite, Tailwind CSS 4, Motion, Lenis, lucide-react, qrcode.react |
+| Language | JavaScript (ES modules) on both client and server |
 | Backend | Node.js, Express 5, Zod validation, JWT in httpOnly cookies, bcrypt, Helmet, rate limiting |
 | Database | PostgreSQL (`pg`), or embedded PGlite for zero-setup local development |
 
@@ -111,6 +147,7 @@ server/
   src/db/               driver (pg / PGlite), schema.sql, seed, reset
   src/routes/           auth, shows, bookings, wishlist, admin
   src/lib/              auth middleware, validation, helpers
+docs/                   README banner and screenshots
 ```
 
 ## API overview

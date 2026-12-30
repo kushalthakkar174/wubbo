@@ -184,7 +184,7 @@ function Marquee({ items }) {
   if (!items.length) return <div className="mt-24 h-24" />;
   const row = [...items, ...items];
   return (
-    <div className="relative mt-24 overflow-hidden border-y border-line py-6 sm:mt-32">
+    <div className="relative mt-14 overflow-hidden border-y border-line py-6 sm:mt-24 lg:mt-32">
       <div className="flex w-max animate-marquee items-center hover:[animation-play-state:paused]">
         {[...row, ...row].map((c, i) => (
           <Link key={i} to={`/shows?category=${encodeURIComponent(c)}`} className="group flex items-center">

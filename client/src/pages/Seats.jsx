@@ -42,13 +42,13 @@ export default function Seats() {
   const toggle = useCallback(
     (id, tier) => {
       const sel = selectedRef.current;
-      if (sel.some((s) => s.id === id)) {
-        setSelected(sel.filter((s) => s.id !== id));
-      } else if (sel.length >= MAX) {
-        toast(`You can pick up to ${MAX} seats per booking`, 'info');
-      } else {
-        setSelected([...sel, { id, tier }]);
-      }
+      let next;
+      if (sel.some((s) => s.id === id)) next = sel.filter((s) => s.id !== id);
+      else if (sel.length >= MAX) return toast(`You can pick up to ${MAX} seats per booking`, 'info');
+      else next = [...sel, { id, tier }];
+      // update the ref now, so quick taps before the next render all count
+      selectedRef.current = next;
+      setSelected(next);
     },
     [toast],
   );
