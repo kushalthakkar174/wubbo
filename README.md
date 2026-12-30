@@ -125,7 +125,18 @@ Any Postgres works (Neon, Supabase, Render, local install). The schema is in [`s
 
 ## Deploying
 
-The API also serves the built React app, so it deploys as one Node service (Render, Railway, Fly.io and similar):
+### Vercel (recommended)
+
+The repo is ready for Vercel as is: the React app is served from Vercel's CDN and the Express API runs as one serverless function (`api/index.js`, routed by `vercel.json`).
+
+1. Import the GitHub repo in Vercel. Leave the build settings alone, `vercel.json` sets them.
+2. Before or after the first deploy, open the project's **Storage** tab and add a **Neon** Postgres database. It sets `DATABASE_URL` for you.
+3. Under **Settings > Environment Variables**, add `JWT_SECRET` with a long random value, e.g. from `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
+4. Redeploy. The first API request creates the tables and seeds the demo data, so the demo accounts work straight away.
+
+### Any Node host
+
+The API can also serve the built React app, so it deploys as one Node service (Render, Railway, Fly.io and similar):
 
 ```bash
 npm install
@@ -145,8 +156,10 @@ client/                 React app (Vite)
   src/lib/              API client, auth context, toasts, formatting
 server/
   src/db/               driver (pg / PGlite), schema.sql, seed, reset
+  src/app.js            Express app (shared by local server and Vercel)
   src/routes/           auth, shows, bookings, wishlist, admin
   src/lib/              auth middleware, validation, helpers
+api/index.js            Vercel serverless entry
 docs/                   README banner and screenshots
 ```
 

@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "Wubbo - live show booking with seat maps, e-tickets and an admin dashboard. React, Node.js, PostgreSQL.",
+  "type": "module",
   "workspaces": [
     "client",
     "server"

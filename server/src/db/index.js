@@ -23,7 +23,8 @@ async function createPgDriver(url) {
   const pool = new pg.Pool({
     connectionString: url,
     ssl: local ? undefined : { rejectUnauthorized: false },
-    max: 10,
+    // serverless instances each hold their own pool: keep it small
+    max: process.env.VERCEL ? 3 : 10,
   });
   await pool.query('SELECT 1');
   return {
@@ -80,7 +81,11 @@ async function createPgliteDriver({ fresh = false } = {}) {
 /** fresh: for the local PGlite database, wipe its folder first (used by db:reset). */
 export async function connect({ fresh = false } = {}) {
   if (driver) return driver;
-  const url = process.env.DATABASE_URL?.trim();
+  // DATABASE_URL, or POSTGRES_URL as set by Vercel's Neon / Postgres integrations
+  const url = (process.env.DATABASE_URL || process.env.POSTGRES_URL)?.trim();
+  if (!url && process.env.VERCEL) {
+    throw new Error('No database configured. In Vercel, add a Neon database under Storage (it sets DATABASE_URL), then redeploy.');
+  }
   driver = url ? await createPgDriver(url) : await createPgliteDriver({ fresh });
   return driver;
 }
