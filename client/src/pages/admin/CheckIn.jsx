@@ -7,7 +7,7 @@ import { shortDateTime } from '../../lib/format';
 
 const OUTCOME = {
   ok: { icon: CheckCircle2, tone: 'border-ok/50 bg-ok/10 text-ok', title: 'Valid. Let them in.' },
-  duplicate: { icon: CircleAlert, tone: 'border-lime/50 bg-lime/10 text-lime', title: 'Already checked in' },
+  duplicate: { icon: CircleAlert, tone: 'border-tang bg-tang/10 text-tang', title: 'Already checked in' },
   cancelled: { icon: Ban, tone: 'border-bad/50 bg-bad/10 text-bad', title: 'Cancelled ticket' },
   invalid: { icon: XCircle, tone: 'border-bad/50 bg-bad/10 text-bad', title: 'Not a valid ticket' },
 };
@@ -53,7 +53,7 @@ export default function CheckIn() {
         }}
         className="mt-8 flex gap-2"
       >
-        <label className="flex flex-1 items-center gap-3 rounded-full border border-line-2 bg-ink-2 px-5 focus-within:border-flare/60">
+        <label className="flex flex-1 items-center gap-3 rounded-full border-2 border-onyx bg-ink-2 px-5 focus-within:shadow-hard">
           <ScanLine className="size-4 text-mute" />
           <input
             ref={input}
@@ -118,7 +118,7 @@ export default function CheckIn() {
               const Icon = OUTCOME[h.outcome].icon;
               return (
                 <li key={i} className="flex items-center gap-3 px-5 py-3 text-sm">
-                  <Icon className={`size-4 ${h.outcome === 'ok' ? 'text-ok' : h.outcome === 'duplicate' ? 'text-lime' : 'text-bad'}`} />
+                  <Icon className={`size-4 ${h.outcome === 'ok' ? 'text-ok' : h.outcome === 'duplicate' ? 'text-tang' : 'text-bad'}`} />
                   <span className="font-mono">{h.code}</span>
                   <span className="flex-1 truncate text-mute">{h.booking?.holder_name}</span>
                   <span className="font-mono text-xs text-dim">{h.at.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', second: '2-digit' })}</span>

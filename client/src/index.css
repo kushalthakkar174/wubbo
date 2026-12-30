@@ -4,20 +4,29 @@
 @import "@fontsource-variable/geist-mono";
 @import "lenis/dist/lenis.css";
 
+/*
+ * Wubbo palette: warm cream paper, near-black ink, and three loud accents
+ * (electric violet, acid lime, tangerine) used like stickers.
+ * Token names: ink* = surfaces (page, card, sunken), bone = main text, flare = primary accent.
+ */
 @theme {
-  --color-ink: #0c0b10;
-  --color-ink-2: #13121a;
-  --color-ink-3: #1c1a24;
-  --color-line: #2a2734;
-  --color-line-2: #3a3646;
-  --color-bone: #f1ece3;
-  --color-mute: #a29cae;
-  --color-dim: #6f6a7b;
-  --color-flare: #ff5a1f;
-  --color-flare-2: #ff7c4a;
-  --color-lime: #d4ff3a;
-  --color-ok: #4ade80;
-  --color-bad: #f87171;
+  --color-ink: #fff6ea;
+  --color-ink-2: #ffffff;
+  --color-ink-3: #f6ecdd;
+  --color-line: #eadfcd;
+  --color-line-2: #d6c8b2;
+  --color-bone: #17131f;
+  --color-onyx: #17131f;
+  --color-mute: #5f5869;
+  --color-dim: #8b8394;
+  --color-flare: #6c47ff;
+  --color-flare-2: #5a35f0;
+  --color-lime: #c5ff3d;
+  --color-tang: #ff6b35;
+  --color-sky: #5cc8ff;
+  --color-lilac: #e6dcff;
+  --color-ok: #15803d;
+  --color-bad: #dc2626;
 
   --font-display: "Unbounded Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
@@ -25,8 +34,12 @@
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
+  --shadow-hard: 3px 3px 0 0 var(--color-onyx);
+  --shadow-hard-lg: 6px 6px 0 0 var(--color-onyx);
+
   --animate-marquee: marquee 38s linear infinite;
   --animate-pulse-dot: pulse-dot 1.8s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
 
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -35,6 +48,10 @@
   @keyframes pulse-dot {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.35; transform: scale(0.8); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
   }
 }
 
@@ -45,34 +62,31 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    color-scheme: dark;
+    color-scheme: light;
   }
   body {
     min-height: 100dvh;
     overflow-x: hidden;
   }
-  /* Film grain over everything: gives the dark surfaces some tooth. */
+  /* Light paper grain so the cream reads as print, not flat UI. */
   body::after {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 100;
-    opacity: 0.05;
+    opacity: 0.045;
+    mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   ::selection {
-    background: var(--color-flare);
-    color: var(--color-ink);
+    background: var(--color-lime);
+    color: var(--color-onyx);
   }
   :focus-visible {
     outline: 2px solid var(--color-flare);
     outline-offset: 3px;
     border-radius: 6px;
-  }
-  input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-    filter: invert(0.8);
-    cursor: pointer;
   }
 }
 
@@ -82,44 +96,54 @@
 @utility eyebrow {
   @apply font-mono text-[11px] uppercase tracking-[0.22em] text-mute;
 }
+/* Chunky sticker buttons: 2px ink outline + hard offset shadow that grows on hover. */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold
-    transition-[background-color,color,transform,box-shadow,border-color] duration-300 ease-out-expo
-    active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40 select-none whitespace-nowrap;
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-onyx px-5 py-3 text-sm font-bold
+    shadow-hard transition-[background-color,color,transform,box-shadow] duration-200 ease-out
+    hover:-translate-x-px hover:-translate-y-px hover:shadow-[4px_4px_0_0_var(--color-onyx)]
+    active:translate-x-[3px] active:translate-y-[3px] active:shadow-none
+    disabled:pointer-events-none disabled:opacity-45 select-none whitespace-nowrap;
 }
 @utility btn-primary {
-  @apply btn bg-flare text-ink hover:bg-flare-2 hover:shadow-[0_8px_30px_-8px_var(--color-flare)];
+  @apply btn bg-flare text-white hover:bg-flare-2;
 }
 @utility btn-light {
-  @apply btn bg-bone text-ink hover:bg-white;
+  @apply btn bg-lime text-onyx;
 }
 @utility btn-ghost {
-  @apply btn border border-line-2 text-bone hover:border-bone/60 hover:bg-white/[0.04];
+  @apply btn bg-ink-2 text-onyx;
 }
 @utility btn-sm {
   @apply px-3.5 py-2 text-xs;
 }
 @utility chip {
-  @apply inline-flex items-center gap-1.5 rounded-full border border-line-2 px-3.5 py-1.5 text-xs font-medium text-mute
-    transition-colors duration-200 hover:border-bone/50 hover:text-bone
-    aria-pressed:border-bone aria-pressed:bg-bone aria-pressed:text-ink;
+  @apply inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-line-2 bg-ink-2 px-3.5 py-1.5 text-xs font-semibold text-mute
+    transition-colors duration-200 hover:border-onyx hover:text-onyx
+    aria-pressed:border-onyx aria-pressed:bg-onyx aria-pressed:text-lime;
 }
 @utility field {
   @apply flex flex-col gap-1.5;
 }
 @utility label {
-  @apply text-xs font-semibold text-mute;
+  @apply text-xs font-bold text-mute;
 }
 @utility input {
-  @apply w-full rounded-xl border border-line bg-ink-2 px-4 py-3 text-sm text-bone placeholder:text-dim
-    transition-colors duration-200 outline-none focus:border-flare/70 focus:bg-ink-3
-    aria-invalid:border-bad/70;
+  @apply w-full rounded-xl border-[1.5px] border-line-2 bg-ink-2 px-4 py-3 text-sm text-bone placeholder:text-dim
+    transition-[border-color,box-shadow] duration-200 outline-none focus:border-flare focus:shadow-[0_0_0_4px_var(--color-lilac)]
+    aria-invalid:border-bad;
 }
 @utility panel {
-  @apply rounded-2xl border border-line bg-ink-2;
+  @apply rounded-2xl border-[1.5px] border-line bg-ink-2;
 }
 @utility display {
-  @apply font-display font-semibold tracking-[-0.03em];
+  @apply font-display font-semibold tracking-[-0.035em];
+}
+/* Hand-drawn highlighter swipe behind a word. */
+@utility marker {
+  background: linear-gradient(transparent 58%, var(--color-lime) 58%, var(--color-lime) 92%, transparent 92%);
+  padding: 0 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 @media print {

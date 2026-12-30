@@ -4,7 +4,7 @@ import { Check } from 'lucide-react';
 import { money } from '../lib/format';
 
 /** Seat-tier colours: identity, so each tier also carries its name in the legend and tooltip. */
-export const TIER_COLORS = { front: '#ff5a1f', mid: '#d4ff3a', back: '#8fa8ff' };
+export const TIER_COLORS = { front: '#ff6b35', mid: '#6c47ff', back: '#0ea5e9' };
 const tierColor = (t) => TIER_COLORS[t] ?? '#a29cae';
 
 function SeatMapView({ layout, taken, selected, tiers, onToggle }) {
@@ -41,14 +41,14 @@ function SeatMapView({ layout, taken, selected, tiers, onToggle }) {
         <svg viewBox="0 0 400 40" className="w-full" aria-hidden="true">
           <defs>
             <linearGradient id="stage-glow" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#ff5a1f" stopOpacity="0.55" />
-              <stop offset="1" stopColor="#ff5a1f" stopOpacity="0" />
+              <stop offset="0" stopColor="#6c47ff" stopOpacity="0.4" />
+              <stop offset="1" stopColor="#6c47ff" stopOpacity="0" />
             </linearGradient>
           </defs>
-          <path d="M10 6 Q200 34 390 6" fill="none" stroke="#ff5a1f" strokeWidth="3" strokeLinecap="round" />
+          <path d="M10 6 Q200 34 390 6" fill="none" stroke="#17131f" strokeWidth="3" strokeLinecap="round" />
           <path d="M10 6 Q200 34 390 6 L390 40 L10 40Z" fill="url(#stage-glow)" opacity="0.35" />
         </svg>
-        <span className="eyebrow -mt-1 text-flare">Stage</span>
+        <span className="eyebrow -mt-1 font-bold text-bone">Stage</span>
       </div>
 
       <div ref={frame} className="overflow-x-auto pb-4 [scrollbar-width:thin]">
@@ -80,7 +80,7 @@ function SeatMapView({ layout, taken, selected, tiers, onToggle }) {
                         aria-label={`Seat ${id}, ${priceOf[row.tier]?.label ?? row.tier}, ${isTaken ? 'taken' : isSel ? 'selected' : money(priceOf[row.tier]?.price)}`}
                         aria-pressed={isSel}
                         className={`relative grid size-[22px] place-items-center rounded-t-[8px] rounded-b-[4px] transition-[background-color,border-color,transform] duration-200 sm:size-[26px] ${
-                          isTaken ? 'cursor-not-allowed bg-line/80' : isSel ? '' : 'border-[1.5px] hover:-translate-y-0.5'
+                          isTaken ? 'cursor-not-allowed bg-line-2/60' : isSel ? '' : 'border-[1.5px] hover:-translate-y-0.5'
                         }`}
                         style={
                           isTaken
@@ -90,8 +90,8 @@ function SeatMapView({ layout, taken, selected, tiers, onToggle }) {
                               : { borderColor: color, backgroundColor: `${color}14` }
                         }
                       >
-                        {isSel && <Check className="size-3 text-ink" strokeWidth={3.5} />}
-                        {isTaken && <span className="block h-px w-2 bg-dim" />}
+                        {isSel && <Check className="size-3 text-white" strokeWidth={3.5} />}
+                        {isTaken && <span className="block h-px w-2 bg-white" />}
                       </motion.button>
                       {aisles.has(n) && n !== row.seats && <span className="w-4 sm:w-6" aria-hidden="true" />}
                     </div>
@@ -126,13 +126,13 @@ function SeatMapView({ layout, taken, selected, tiers, onToggle }) {
           </span>
         ))}
         <span className="flex items-center gap-2">
-          <span className="grid size-3.5 place-items-center rounded-t-[5px] rounded-b-[2px] bg-bone">
-            <Check className="size-2.5 text-ink" strokeWidth={4} />
+          <span className="grid size-3.5 place-items-center rounded-t-[5px] rounded-b-[2px] bg-flare">
+            <Check className="size-2.5 text-white" strokeWidth={4} />
           </span>
           Your pick
         </span>
         <span className="flex items-center gap-2">
-          <span className="size-3.5 rounded-t-[5px] rounded-b-[2px] bg-line" />
+          <span className="size-3.5 rounded-t-[5px] rounded-b-[2px] bg-line-2/60" />
           Taken
         </span>
       </div>

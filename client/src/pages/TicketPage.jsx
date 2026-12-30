@@ -119,7 +119,7 @@ export default function TicketPage() {
               </button>
             )}
             {canCancel && (
-              <button onClick={cancel} disabled={busy} className={`btn ${confirming ? 'bg-bad text-ink' : 'border border-line-2 text-mute hover:border-bad/60 hover:text-bad'}`}>
+              <button onClick={cancel} disabled={busy} className={`btn ${confirming ? 'bg-bad text-white' : 'bg-ink-2 text-mute hover:text-bad'}`}>
                 {busy ? <Spinner className="size-4" /> : <XCircle className="size-4" />}
                 {confirming ? 'Tap again to cancel' : 'Cancel booking'}
               </button>

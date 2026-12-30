@@ -21,12 +21,12 @@ export default function AdminLayout() {
               to={n.to}
               end={n.end}
               className={({ isActive }) =>
-                `relative flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${isActive ? 'text-ink' : 'text-mute hover:text-bone'}`
+                `relative flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${isActive ? 'text-onyx' : 'text-mute hover:text-bone'}`
               }
             >
               {({ isActive }) => (
                 <>
-                  {isActive && <motion.span layoutId="admin-pill" className="absolute inset-0 -z-10 rounded-full bg-bone" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+                  {isActive && <motion.span layoutId="admin-pill" className="absolute inset-0 -z-10 rounded-full border-[1.5px] border-onyx bg-lime" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
                   <n.icon className="size-4" />
                   {n.label}
                 </>

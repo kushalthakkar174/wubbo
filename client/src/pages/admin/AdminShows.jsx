@@ -95,7 +95,7 @@ export default function AdminShows() {
             </thead>
             <tbody className="divide-y divide-line">
               {shows.map((s) => (
-                <tr key={s.id} className="transition-colors hover:bg-white/[0.02]">
+                <tr key={s.id} className="transition-colors hover:bg-ink-3/60">
                   <td className="px-5 py-3.5">
                     <div className="flex items-center gap-3">
                       <div className="size-10 shrink-0 overflow-hidden rounded-lg">
@@ -104,7 +104,7 @@ export default function AdminShows() {
                       <div className="min-w-0">
                         <p className="flex items-center gap-1.5 font-medium">
                           {s.title}
-                          {s.featured && <Star className="size-3 fill-lime text-lime" aria-label="Featured" />}
+                          {s.featured && <Star className="size-3 fill-tang text-tang" aria-label="Featured" />}
                         </p>
                         <p className="truncate text-xs text-mute">{s.artist} / {s.category}</p>
                       </div>
@@ -126,15 +126,15 @@ export default function AdminShows() {
                   <td className="px-5 py-3.5 text-right font-mono">{money(s.revenue)}</td>
                   <td className="px-5 py-3.5">
                     <div className="flex justify-end gap-1">
-                      <Link to={`/shows/${s.slug}`} className="grid size-8 place-items-center rounded-full text-mute hover:bg-white/[0.06] hover:text-bone" aria-label="View public page">
+                      <Link to={`/shows/${s.slug}`} className="grid size-8 place-items-center rounded-full text-mute hover:bg-ink-3 hover:text-bone" aria-label="View public page">
                         <ExternalLink className="size-3.5" />
                       </Link>
-                      <Link to={`/admin/shows/${s.id}/edit`} className="grid size-8 place-items-center rounded-full text-mute hover:bg-white/[0.06] hover:text-bone" aria-label="Edit">
+                      <Link to={`/admin/shows/${s.id}/edit`} className="grid size-8 place-items-center rounded-full text-mute hover:bg-ink-3 hover:text-bone" aria-label="Edit">
                         <Pencil className="size-3.5" />
                       </Link>
                       <button
                         onClick={() => remove(s)}
-                        className={`flex h-8 items-center justify-center rounded-full transition-all ${confirm === s.id ? 'bg-bad px-3 text-xs font-semibold text-ink' : 'w-8 text-mute hover:bg-white/[0.06] hover:text-bad'}`}
+                        className={`flex h-8 items-center justify-center rounded-full transition-all ${confirm === s.id ? 'bg-bad px-3 text-xs font-semibold text-white' : 'w-8 text-mute hover:bg-ink-3 hover:text-bad'}`}
                         aria-label="Delete"
                         title={s.revenue > 0 ? 'Shows with bookings cannot be deleted; cancel them instead' : 'Delete'}
                       >

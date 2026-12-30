@@ -32,7 +32,7 @@ export function ToastProvider({ children }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 12, scale: 0.96 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                className="pointer-events-auto flex max-w-md items-center gap-3 rounded-full border border-line-2 bg-ink-3/95 py-2.5 pl-3.5 pr-5 text-sm shadow-2xl shadow-black/50 backdrop-blur"
+                className="pointer-events-auto flex max-w-md items-center gap-3 rounded-full border-2 border-onyx bg-ink-2 py-2.5 pl-3.5 pr-5 text-sm font-semibold shadow-hard"
               >
                 <Icon className={`size-4 shrink-0 ${TONES[t.tone]}`} />
                 <span>{t.message}</span>

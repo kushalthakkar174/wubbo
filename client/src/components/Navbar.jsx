@@ -68,7 +68,7 @@ export function Navbar() {
                 {({ isActive }) => (
                   <>
                     {isActive && (
-                      <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-white/[0.07]" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />
+                      <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full border-[1.5px] border-onyx bg-lime" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />
                     )}
                     {l.label}
                   </>
@@ -82,10 +82,10 @@ export function Navbar() {
               <div className="relative">
                 <button
                   onClick={() => setMenu((m) => !m)}
-                  className="flex items-center gap-2.5 rounded-full border border-line-2 py-1 pl-1 pr-4 text-sm transition-colors hover:border-bone/50"
+                  className="flex items-center gap-2.5 rounded-full border-2 border-onyx bg-ink-2 py-1 pl-1 pr-4 text-sm font-semibold shadow-hard transition-transform hover:-translate-y-px"
                   aria-expanded={menu}
                 >
-                  <span className="grid size-7 place-items-center rounded-full bg-flare font-mono text-[11px] font-bold text-ink">{initials}</span>
+                  <span className="grid size-7 place-items-center rounded-full bg-flare font-mono text-[11px] font-bold text-white">{initials}</span>
                   <span className="max-w-32 truncate">{user.name.split(' ')[0]}</span>
                 </button>
                 <AnimatePresence>
@@ -95,7 +95,7 @@ export function Navbar() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -6, scale: 0.97 }}
                       transition={{ duration: 0.18 }}
-                      className="absolute right-0 mt-2 w-56 origin-top-right overflow-hidden rounded-2xl border border-line-2 bg-ink-3 p-1.5 shadow-2xl shadow-black/60"
+                      className="absolute right-0 mt-2 w-56 origin-top-right overflow-hidden rounded-2xl border-2 border-onyx bg-ink-2 p-1.5 shadow-hard-lg"
                     >
                       <div className="px-3 py-2.5">
                         <p className="truncate text-sm font-semibold">{user.name}</p>
@@ -105,7 +105,7 @@ export function Navbar() {
                       {user.role === 'admin' && <MenuLink to="/admin" icon={LayoutDashboard}>Admin dashboard</MenuLink>}
                       <MenuLink to="/tickets" icon={Ticket}>My tickets</MenuLink>
                       <MenuLink to="/saved" icon={Heart}>Saved shows</MenuLink>
-                      <button onClick={handleLogout} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-mute transition-colors hover:bg-white/[0.05] hover:text-bone">
+                      <button onClick={handleLogout} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-mute transition-colors hover:bg-ink-3 hover:text-bone">
                         <LogOut className="size-4" /> Sign out
                       </button>
                     </motion.div>
@@ -124,7 +124,7 @@ export function Navbar() {
             )}
           </div>
 
-          <button className="grid size-10 place-items-center rounded-full border border-line-2 md:hidden" onClick={() => setOpen((o) => !o)} aria-label="Menu" aria-expanded={open}>
+          <button className="grid size-10 place-items-center rounded-full border-2 border-onyx bg-ink-2 md:hidden" onClick={() => setOpen((o) => !o)} aria-label="Menu" aria-expanded={open}>
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </nav>
@@ -170,7 +170,7 @@ export function Navbar() {
 
 function MenuLink({ to, icon: Icon, children }) {
   return (
-    <Link to={to} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-mute transition-colors hover:bg-white/[0.05] hover:text-bone">
+    <Link to={to} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-mute transition-colors hover:bg-ink-3 hover:text-bone">
       <Icon className="size-4" /> {children}
     </Link>
   );

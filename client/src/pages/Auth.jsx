@@ -24,7 +24,7 @@ function AuthShell({ title, subtitle, children, footer }) {
       </motion.div>
 
       {/* decorative poster wall */}
-      <div className="relative hidden h-[38rem] overflow-hidden rounded-3xl lg:block" aria-hidden="true">
+      <div className="relative hidden h-[38rem] overflow-hidden rounded-3xl border-2 border-onyx shadow-hard-lg lg:block" aria-hidden="true">
         <div className="absolute inset-0 grid -rotate-6 scale-125 grid-cols-3 gap-4">
           {[0, 1, 2].map((col) => (
             <motion.div
@@ -48,7 +48,7 @@ function AuthShell({ title, subtitle, children, footer }) {
             </motion.div>
           ))}
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-10">
           <p className="display text-3xl leading-tight">Front row, back row, your row.</p>
           <p className="mt-3 text-sm text-mute">Pick the exact seat, every time.</p>

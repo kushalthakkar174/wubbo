@@ -6,7 +6,7 @@ import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useToast } from '../lib/toast';
 
-export function SaveButton({ showId, saved: initial, onChange, className = '', size = 'md' }) {
+export function SaveButton({ showId, saved: initial, onChange, className = '', size = 'md', variant = 'overlay' }) {
   const [saved, setSaved] = useState(Boolean(initial));
   const [busy, setBusy] = useState(false);
   const { user } = useAuth();
@@ -44,8 +44,10 @@ export function SaveButton({ showId, saved: initial, onChange, className = '', s
       onClick={toggle}
       aria-pressed={saved}
       aria-label={saved ? 'Remove from saved' : 'Save show'}
-      className={`grid ${dims} shrink-0 place-items-center rounded-full border backdrop-blur-md transition-colors duration-300 ${
-        saved ? 'border-flare bg-flare text-ink' : 'border-white/20 bg-black/30 text-bone hover:border-white/60'
+      className={`grid ${dims} shrink-0 place-items-center rounded-full transition-all duration-300 ${
+        variant === 'solid'
+          ? `border-2 border-onyx shadow-hard hover:-translate-y-px ${saved ? 'bg-lime text-onyx' : 'bg-ink-2 text-onyx'}`
+          : `border backdrop-blur-md ${saved ? 'border-onyx bg-lime text-onyx' : 'border-white/40 bg-black/25 text-white hover:bg-black/45'}`
       } ${className}`}
     >
       <motion.span key={String(saved)} initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 500, damping: 15 }}>
