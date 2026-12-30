@@ -24,7 +24,7 @@ function AuthShell({ title, subtitle, children, footer }) {
       </motion.div>
 
       {/* decorative poster wall */}
-      <div className="relative hidden h-[38rem] overflow-hidden rounded-3xl border-2 border-onyx shadow-hard-lg lg:block" aria-hidden="true">
+      <div className="relative hidden h-[38rem] overflow-hidden rounded-3xl lg:block" aria-hidden="true">
         <div className="absolute inset-0 grid -rotate-6 scale-125 grid-cols-3 gap-4">
           {[0, 1, 2].map((col) => (
             <motion.div

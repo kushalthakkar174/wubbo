@@ -1,3 +1,4 @@
+import './env.js';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
@@ -16,8 +17,15 @@ import adminRoutes from './routes/admin.js';
 const PORT = Number(process.env.PORT) || 4000;
 const CLIENT_DIST = fileURLToPath(new URL('../../client/dist', import.meta.url));
 
-await connect();
-await migrate();
+try {
+  await connect();
+  await migrate();
+} catch (err) {
+  console.error('\nCould not open the database.');
+  console.error('If another copy of Wubbo is already running, stop it (Ctrl + C in its terminal) and try again.');
+  console.error(`Details: ${err.message}\n`);
+  process.exit(1);
+}
 if (await seed()) console.log('Seeded demo data (admin@wubbo.dev / wubbo-admin, demo@wubbo.dev / wubbo-demo)');
 
 const app = express();
@@ -43,6 +51,24 @@ if (existsSync(CLIENT_DIST)) {
 
 app.use(errorHandler);
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`Wubbo API on http://localhost:${PORT} (database: ${db.name})`);
 });
+server.on('error', async (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`\nPort ${PORT} is already in use: Wubbo (or another app) is probably running in another terminal.`);
+    console.error('Stop that one with Ctrl + C, then run npm run dev again.\n');
+  } else {
+    console.error(err);
+  }
+  await db.close();
+  process.exit(1);
+});
+
+// Close the database cleanly on Ctrl + C so the PGlite files are never left half-written.
+for (const sig of ['SIGINT', 'SIGTERM']) {
+  process.on(sig, async () => {
+    await db.close();
+    process.exit(0);
+  });
+}

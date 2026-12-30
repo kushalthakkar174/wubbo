@@ -160,18 +160,18 @@ const patterns = {
 export const POSTER_PATTERNS = Object.keys(patterns);
 
 export const POSTER_PALETTES = [
-  ['#1a0f2e', '#ff5a1f', '#f2ede4'],
-  ['#0e1b1a', '#e9b44c', '#f2ede4'],
-  ['#2b0d0d', '#ff8a3d', '#ffe9d6'],
-  ['#10152b', '#9fb4ff', '#f2ede4'],
-  ['#050505', '#c6ff3d', '#e8e8e8'],
-  ['#1d1306', '#f0c05a', '#fff4de'],
-  ['#141414', '#ff4d4d', '#f5f5f5'],
-  ['#1b2416', '#b6e388', '#f4f1e8'],
-  ['#0f1d2b', '#7fd1ff', '#eef6ff'],
-  ['#0a0f1f', '#58e1c1', '#e6fffa'],
-  ['#1f0f24', '#ff7ad9', '#fbeefe'],
-  ['#f1ece3', '#0c0b10', '#ff5a1f'],
+  ['#1f1e1b', '#e8e2d6', '#c2552f'],
+  ['#e8e2d6', '#1f1e1b', '#c2552f'],
+  ['#d9d3c7', '#2b2a27', '#7c8b6f'],
+  ['#2f3a33', '#e6e1d6', '#c9a66b'],
+  ['#c9bba6', '#26231f', '#f2ede4'],
+  ['#3a3f47', '#e4e0d8', '#d08c60'],
+  ['#ede9e1', '#6a6760', '#1f1e1b'],
+  ['#b5523b', '#f3eee6', '#1f1e1b'],
+  ['#8c9a80', '#f1ede5', '#22231f'],
+  ['#262624', '#9a9a94', '#e8e2d6'],
+  ['#dccfbe', '#7a4e3a', '#22201c'],
+  ['#4a4e57', '#d8d2c6', '#b6a07a'],
 ];
 
 function PosterArt({ poster, seed = 'wubbo', className = '' }) {

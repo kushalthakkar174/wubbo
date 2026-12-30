@@ -55,7 +55,7 @@ export default function Shows() {
 
       <div className="sticky top-16 z-30 -mx-5 mb-10 border-y border-line bg-ink/85 px-5 py-4 backdrop-blur-xl sm:top-[4.5rem] sm:-mx-8 sm:px-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
-          <label className="flex min-w-0 flex-1 items-center gap-3 rounded-full border-2 border-onyx bg-ink-2 px-4 py-2.5 transition-colors focus-within:shadow-hard lg:max-w-sm">
+          <label className="flex min-w-0 flex-1 items-center gap-3 rounded-full border border-line-2 bg-ink-2 px-4 py-2.5 transition-colors focus-within:border-onyx/60 lg:max-w-sm">
             <Search className="size-4 shrink-0 text-mute" />
             <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Search shows, artists, venues" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-dim" />
             {text && (

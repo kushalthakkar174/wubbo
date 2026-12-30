@@ -4,5 +4,6 @@ dist/
 .env.*
 !.env.example
 server/.pglite/
+server/.pglite-broken-*/
 *.log
 .DS_Store

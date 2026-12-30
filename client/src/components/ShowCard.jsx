@@ -24,11 +24,11 @@ export function ShowCard({ show, index = 0, onSavedChange }) {
       className="group relative"
     >
       <Link to={`/shows/${show.slug}`} className="block">
-        <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border-2 border-onyx bg-ink-3 transition-[transform,box-shadow] duration-300 ease-out group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-hard-lg">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-ink-3 transition-[transform,box-shadow] duration-300 ease-out group-hover:-translate-y-1 group-hover:shadow-hard-lg">
           <Poster poster={show.poster} seed={show.title} className="absolute inset-0 size-full transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.06]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent" />
 
-          <div className="absolute left-3 top-3 flex flex-col items-center rounded-xl border-[1.5px] border-onyx bg-ink-2 px-3 py-2 text-center">
+          <div className="absolute left-3 top-3 flex flex-col items-center rounded-xl bg-ink-2/90 px-3 py-2 text-center backdrop-blur">
             <span className="font-mono text-[10px] uppercase tracking-widest text-mute">{weekday(show.starts_at)}</span>
             <span className="display text-lg leading-tight">{dayMonth(show.starts_at).split(' ')[0]}</span>
             <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-flare">{dayMonth(show.starts_at).split(' ')[1]}</span>
@@ -69,7 +69,7 @@ export function ShowCard({ show, index = 0, onSavedChange }) {
           )}
         </div>
       </Link>
-      <SaveButton showId={show.id} saved={show.saved} onChange={onSavedChange} size="sm" className="absolute right-3 top-3 group-hover:-translate-x-1 group-hover:-translate-y-1" />
+      <SaveButton showId={show.id} saved={show.saved} onChange={onSavedChange} size="sm" className="absolute right-3 top-3 group-hover:-translate-y-1" />
     </motion.article>
   );
 }

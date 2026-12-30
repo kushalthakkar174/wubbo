@@ -30,7 +30,7 @@ export default function AdminBookings() {
     <div>
       <h1 className="display mb-6 text-3xl sm:text-5xl">Bookings</h1>
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <label className="flex flex-1 items-center gap-3 rounded-full border-2 border-onyx bg-ink-2 px-4 py-2.5 focus-within:shadow-hard sm:max-w-sm">
+        <label className="flex flex-1 items-center gap-3 rounded-full border border-line-2 bg-ink-2 px-4 py-2.5 focus-within:border-onyx/60 sm:max-w-sm">
           <Search className="size-4 text-mute" />
           <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Code, name, email or show" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-dim" />
         </label>
@@ -95,7 +95,7 @@ export default function AdminBookings() {
 
 function Status({ b }) {
   if (b.status === 'cancelled') return <Badge className="border-bad/40 text-bad">Cancelled</Badge>;
-  if (b.checked_in_at) return <Badge className="border-flare/50 bg-lilac text-flare">Checked in</Badge>;
+  if (b.checked_in_at) return <Badge className="border-sky/50 text-sky">Checked in</Badge>;
   return <Badge className="border-ok/40 bg-ok/5 text-ok">Confirmed</Badge>;
 }
 

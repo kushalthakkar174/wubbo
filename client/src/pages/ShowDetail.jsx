@@ -69,7 +69,7 @@ function ShowView({ show }) {
                 initial={{ opacity: 0, scale: 0.94, rotate: -2 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
                 transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                className="relative aspect-[3/4] overflow-hidden rounded-3xl border-2 border-onyx shadow-hard-lg"
+                className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-hard-lg ring-1 ring-onyx/10"
               >
                 <Poster poster={show.poster} seed={show.title} className="absolute inset-0 size-full" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
@@ -82,8 +82,8 @@ function ShowView({ show }) {
             <div className="flex flex-col">
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}>
                 <div className="mb-5 flex flex-wrap items-center gap-2">
-                  <span className="rounded-full border-[1.5px] border-onyx bg-lime px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-onyx">{show.category}</span>
-                  <span className="rounded-full border-[1.5px] border-onyx bg-ink-2 px-3 py-1 font-mono text-[11px] uppercase tracking-widest">{show.age_limit}</span>
+                  <span className="rounded-full bg-onyx px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-ink-2">{show.category}</span>
+                  <span className="rounded-full border border-line-2 bg-ink-2 px-3 py-1 font-mono text-[11px] uppercase tracking-widest">{show.age_limit}</span>
                   {show.status === 'cancelled' && <span className="rounded-full border border-bad/60 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-bad">Cancelled</span>}
                   {!past && show.status === 'published' && <span className="font-mono text-[11px] uppercase tracking-widest text-mute">{relativeDay(show.starts_at)}</span>}
                 </div>
@@ -119,7 +119,7 @@ function ShowView({ show }) {
                   </span>
                 )}
                 <SaveButton showId={show.id} saved={show.saved} variant="solid" />
-                <button onClick={share} className="grid size-11 place-items-center rounded-full border-2 border-onyx bg-ink-2 shadow-hard transition-transform hover:-translate-y-px" aria-label="Share">
+                <button onClick={share} className="grid size-11 place-items-center rounded-full border border-line-2 transition-colors hover:border-onyx/60" aria-label="Share">
                   <Share2 className="size-4" />
                 </button>
               </div>

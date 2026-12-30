@@ -5,9 +5,9 @@
   "type": "module",
   "main": "src/index.js",
   "scripts": {
-    "dev": "node --watch --env-file-if-exists=.env src/index.js",
-    "start": "node --env-file-if-exists=.env src/index.js",
-    "db:reset": "node --env-file-if-exists=.env src/db/reset.js"
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "db:reset": "node src/db/reset.js"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",

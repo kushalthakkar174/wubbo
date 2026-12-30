@@ -68,7 +68,7 @@ export function Navbar() {
                 {({ isActive }) => (
                   <>
                     {isActive && (
-                      <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full border-[1.5px] border-onyx bg-lime" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />
+                      <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-ink-3" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />
                     )}
                     {l.label}
                   </>
@@ -82,10 +82,10 @@ export function Navbar() {
               <div className="relative">
                 <button
                   onClick={() => setMenu((m) => !m)}
-                  className="flex items-center gap-2.5 rounded-full border-2 border-onyx bg-ink-2 py-1 pl-1 pr-4 text-sm font-semibold shadow-hard transition-transform hover:-translate-y-px"
+                  className="flex items-center gap-2.5 rounded-full border border-line-2 py-1 pl-1 pr-4 text-sm font-medium transition-colors hover:border-onyx/60"
                   aria-expanded={menu}
                 >
-                  <span className="grid size-7 place-items-center rounded-full bg-flare font-mono text-[11px] font-bold text-white">{initials}</span>
+                  <span className="grid size-7 place-items-center rounded-full bg-onyx font-mono text-[11px] font-semibold text-ink-2">{initials}</span>
                   <span className="max-w-32 truncate">{user.name.split(' ')[0]}</span>
                 </button>
                 <AnimatePresence>
@@ -95,7 +95,7 @@ export function Navbar() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -6, scale: 0.97 }}
                       transition={{ duration: 0.18 }}
-                      className="absolute right-0 mt-2 w-56 origin-top-right overflow-hidden rounded-2xl border-2 border-onyx bg-ink-2 p-1.5 shadow-hard-lg"
+                      className="absolute right-0 mt-2 w-56 origin-top-right overflow-hidden rounded-2xl border border-line bg-ink-2 p-1.5 shadow-hard-lg"
                     >
                       <div className="px-3 py-2.5">
                         <p className="truncate text-sm font-semibold">{user.name}</p>
@@ -124,7 +124,7 @@ export function Navbar() {
             )}
           </div>
 
-          <button className="grid size-10 place-items-center rounded-full border-2 border-onyx bg-ink-2 md:hidden" onClick={() => setOpen((o) => !o)} aria-label="Menu" aria-expanded={open}>
+          <button className="grid size-10 place-items-center rounded-full border border-line-2 bg-ink-2 md:hidden" onClick={() => setOpen((o) => !o)} aria-label="Menu" aria-expanded={open}>
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </nav>

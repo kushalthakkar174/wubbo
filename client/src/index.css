@@ -5,28 +5,29 @@
 @import "lenis/dist/lenis.css";
 
 /*
- * Wubbo palette: warm cream paper, near-black ink, and three loud accents
- * (electric violet, acid lime, tangerine) used like stickers.
- * Token names: ink* = surfaces (page, card, sunken), bone = main text, flare = primary accent.
+ * Wubbo palette: quiet and warm. Stone paper, soft charcoal ink, one terracotta accent.
+ * Sage and dusty blue appear only where a second or third colour must carry meaning (seat tiers).
+ * Token names: ink* = surfaces (page, card, sunken), bone/onyx = text, flare = accent.
  */
 @theme {
-  --color-ink: #fff6ea;
-  --color-ink-2: #ffffff;
-  --color-ink-3: #f6ecdd;
-  --color-line: #eadfcd;
-  --color-line-2: #d6c8b2;
-  --color-bone: #17131f;
-  --color-onyx: #17131f;
-  --color-mute: #5f5869;
-  --color-dim: #8b8394;
-  --color-flare: #6c47ff;
-  --color-flare-2: #5a35f0;
-  --color-lime: #c5ff3d;
-  --color-tang: #ff6b35;
-  --color-sky: #5cc8ff;
-  --color-lilac: #e6dcff;
-  --color-ok: #15803d;
-  --color-bad: #dc2626;
+  --color-ink: #f4f1eb;
+  --color-ink-2: #fbfaf7;
+  --color-ink-3: #ece7de;
+  --color-line: #e3ddd2;
+  --color-line-2: #cfc7ba;
+  --color-bone: #1c1b19;
+  --color-onyx: #1c1b19;
+  --color-mute: #6e6a63;
+  --color-dim: #9c978e;
+  --color-flare: #c2552f;
+  --color-flare-2: #a9471f;
+  --color-lime: #e7dfcf;
+  --color-tang: #c98b5e;
+  --color-sky: #7d93a6;
+  --color-sage: #7c8b6f;
+  --color-lilac: #ede7dc;
+  --color-ok: #4f7a52;
+  --color-bad: #b4412b;
 
   --font-display: "Unbounded Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
@@ -34,12 +35,12 @@
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --shadow-hard: 3px 3px 0 0 var(--color-onyx);
-  --shadow-hard-lg: 6px 6px 0 0 var(--color-onyx);
+  --shadow-hard: 0 1px 2px rgb(28 27 25 / 0.05), 0 8px 24px -14px rgb(28 27 25 / 0.22);
+  --shadow-hard-lg: 0 2px 4px rgb(28 27 25 / 0.04), 0 24px 48px -24px rgb(28 27 25 / 0.28);
 
-  --animate-marquee: marquee 38s linear infinite;
+  --animate-marquee: marquee 48s linear infinite;
   --animate-pulse-dot: pulse-dot 1.8s ease-in-out infinite;
-  --animate-float: float 6s ease-in-out infinite;
+  --animate-float: float 7s ease-in-out infinite;
 
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -51,7 +52,7 @@
   }
   @keyframes float {
     0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-    50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-8px) rotate(var(--r, 0deg)); }
   }
 }
 
@@ -75,16 +76,16 @@
     inset: 0;
     pointer-events: none;
     z-index: 100;
-    opacity: 0.045;
+    opacity: 0.035;
     mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   ::selection {
-    background: var(--color-lime);
-    color: var(--color-onyx);
+    background: var(--color-onyx);
+    color: var(--color-ink-2);
   }
   :focus-visible {
-    outline: 2px solid var(--color-flare);
+    outline: 2px solid var(--color-onyx);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -96,30 +97,28 @@
 @utility eyebrow {
   @apply font-mono text-[11px] uppercase tracking-[0.22em] text-mute;
 }
-/* Chunky sticker buttons: 2px ink outline + hard offset shadow that grows on hover. */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-onyx px-5 py-3 text-sm font-bold
-    shadow-hard transition-[background-color,color,transform,box-shadow] duration-200 ease-out
-    hover:-translate-x-px hover:-translate-y-px hover:shadow-[4px_4px_0_0_var(--color-onyx)]
-    active:translate-x-[3px] active:translate-y-[3px] active:shadow-none
+  @apply inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold
+    transition-[background-color,color,border-color,transform,box-shadow] duration-300 ease-out-expo
+    hover:-translate-y-px active:translate-y-0 active:scale-[0.98]
     disabled:pointer-events-none disabled:opacity-45 select-none whitespace-nowrap;
 }
 @utility btn-primary {
-  @apply btn bg-flare text-white hover:bg-flare-2;
+  @apply btn border-onyx bg-onyx text-ink-2 hover:bg-[#34322e] hover:shadow-hard;
 }
 @utility btn-light {
-  @apply btn bg-lime text-onyx;
+  @apply btn border-ink-2 bg-ink-2 text-onyx hover:bg-white hover:shadow-hard;
 }
 @utility btn-ghost {
-  @apply btn bg-ink-2 text-onyx;
+  @apply btn border-line-2 bg-transparent text-onyx hover:border-onyx;
 }
 @utility btn-sm {
   @apply px-3.5 py-2 text-xs;
 }
 @utility chip {
-  @apply inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-line-2 bg-ink-2 px-3.5 py-1.5 text-xs font-semibold text-mute
-    transition-colors duration-200 hover:border-onyx hover:text-onyx
-    aria-pressed:border-onyx aria-pressed:bg-onyx aria-pressed:text-lime;
+  @apply inline-flex items-center gap-1.5 rounded-full border border-line-2 bg-transparent px-3.5 py-1.5 text-xs font-medium text-mute
+    transition-colors duration-200 hover:border-onyx/60 hover:text-onyx
+    aria-pressed:border-onyx aria-pressed:bg-onyx aria-pressed:text-ink-2;
 }
 @utility field {
   @apply flex flex-col gap-1.5;
@@ -128,15 +127,15 @@
   @apply text-xs font-bold text-mute;
 }
 @utility input {
-  @apply w-full rounded-xl border-[1.5px] border-line-2 bg-ink-2 px-4 py-3 text-sm text-bone placeholder:text-dim
-    transition-[border-color,box-shadow] duration-200 outline-none focus:border-flare focus:shadow-[0_0_0_4px_var(--color-lilac)]
+  @apply w-full rounded-xl border border-line-2 bg-ink-2 px-4 py-3 text-sm text-bone placeholder:text-dim
+    transition-[border-color,box-shadow] duration-200 outline-none focus:border-onyx/70 focus:shadow-[0_0_0_4px_var(--color-lilac)]
     aria-invalid:border-bad;
 }
 @utility panel {
-  @apply rounded-2xl border-[1.5px] border-line bg-ink-2;
+  @apply rounded-2xl border border-line bg-ink-2;
 }
 @utility display {
-  @apply font-display font-semibold tracking-[-0.035em];
+  @apply font-display font-medium tracking-[-0.04em];
 }
 /* Hand-drawn highlighter swipe behind a word. */
 @utility marker {

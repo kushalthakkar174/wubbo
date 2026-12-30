@@ -1,7 +1,8 @@
+import '../env.js';
 import { connect, db, dropAll, migrate } from './index.js';
 import { seed } from './seed.js';
 
-await connect();
+await connect({ fresh: true });
 console.log(`Resetting ${db.name} database...`);
 await dropAll();
 await migrate();

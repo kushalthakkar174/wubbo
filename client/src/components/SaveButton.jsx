@@ -46,8 +46,8 @@ export function SaveButton({ showId, saved: initial, onChange, className = '', s
       aria-label={saved ? 'Remove from saved' : 'Save show'}
       className={`grid ${dims} shrink-0 place-items-center rounded-full transition-all duration-300 ${
         variant === 'solid'
-          ? `border-2 border-onyx shadow-hard hover:-translate-y-px ${saved ? 'bg-lime text-onyx' : 'bg-ink-2 text-onyx'}`
-          : `border backdrop-blur-md ${saved ? 'border-onyx bg-lime text-onyx' : 'border-white/40 bg-black/25 text-white hover:bg-black/45'}`
+          ? `border border-line-2 hover:border-onyx/60 ${saved ? 'border-onyx bg-onyx text-ink-2' : 'bg-transparent text-onyx'}`
+          : `border backdrop-blur-md ${saved ? 'border-ink-2 bg-ink-2 text-flare' : 'border-white/40 bg-black/25 text-white hover:bg-black/45'}`
       } ${className}`}
     >
       <motion.span key={String(saved)} initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 500, damping: 15 }}>

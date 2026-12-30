@@ -4,7 +4,7 @@ import { Check } from 'lucide-react';
 import { money } from '../lib/format';
 
 /** Seat-tier colours: identity, so each tier also carries its name in the legend and tooltip. */
-export const TIER_COLORS = { front: '#ff6b35', mid: '#6c47ff', back: '#0ea5e9' };
+export const TIER_COLORS = { front: '#c2552f', mid: '#3f6fa8', back: '#6b8f3a' };
 const tierColor = (t) => TIER_COLORS[t] ?? '#a29cae';
 
 function SeatMapView({ layout, taken, selected, tiers, onToggle }) {
@@ -41,14 +41,14 @@ function SeatMapView({ layout, taken, selected, tiers, onToggle }) {
         <svg viewBox="0 0 400 40" className="w-full" aria-hidden="true">
           <defs>
             <linearGradient id="stage-glow" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#6c47ff" stopOpacity="0.4" />
-              <stop offset="1" stopColor="#6c47ff" stopOpacity="0" />
+              <stop offset="0" stopColor="#c2552f" stopOpacity="0.18" />
+              <stop offset="1" stopColor="#c2552f" stopOpacity="0" />
             </linearGradient>
           </defs>
-          <path d="M10 6 Q200 34 390 6" fill="none" stroke="#17131f" strokeWidth="3" strokeLinecap="round" />
+          <path d="M10 6 Q200 34 390 6" fill="none" stroke="#1c1b19" strokeWidth="2" strokeLinecap="round" />
           <path d="M10 6 Q200 34 390 6 L390 40 L10 40Z" fill="url(#stage-glow)" opacity="0.35" />
         </svg>
-        <span className="eyebrow -mt-1 font-bold text-bone">Stage</span>
+        <span className="eyebrow -mt-1">Stage</span>
       </div>
 
       <div ref={frame} className="overflow-x-auto pb-4 [scrollbar-width:thin]">

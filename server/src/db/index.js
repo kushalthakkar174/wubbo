@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, rename, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 
@@ -48,10 +48,26 @@ async function createPgDriver(url) {
   };
 }
 
-async function createPgliteDriver() {
-  const { PGlite } = await import('@electric-sql/pglite');
+async function openPglite(PGlite) {
   const db = new PGlite(PGLITE_DIR);
   await db.waitReady;
+  return db;
+}
+
+async function createPgliteDriver({ fresh = false } = {}) {
+  const { PGlite } = await import('@electric-sql/pglite');
+  if (fresh) await rm(PGLITE_DIR, { recursive: true, force: true });
+  let db;
+  try {
+    db = await openPglite(PGlite);
+  } catch (err) {
+    // A hard stop (closed terminal, killed process) can leave the local data folder half-written.
+    // Keep it for inspection, start over with a clean folder; the demo data is re-seeded on boot.
+    const aside = `${PGLITE_DIR}-broken-${Date.now()}`;
+    await rename(PGLITE_DIR, aside);
+    console.warn(`Local database could not be opened (${err.message}). Moved it to ${aside} and starting fresh.`);
+    db = await openPglite(PGlite);
+  }
   return {
     name: 'pglite',
     query: (text, params) => db.query(text, params),
@@ -61,10 +77,11 @@ async function createPgliteDriver() {
   };
 }
 
-export async function connect() {
+/** fresh: for the local PGlite database, wipe its folder first (used by db:reset). */
+export async function connect({ fresh = false } = {}) {
   if (driver) return driver;
   const url = process.env.DATABASE_URL?.trim();
-  driver = url ? await createPgDriver(url) : await createPgliteDriver();
+  driver = url ? await createPgDriver(url) : await createPgliteDriver({ fresh });
   return driver;
 }
 

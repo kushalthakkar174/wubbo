@@ -82,6 +82,11 @@ JWT_SECRET=a-long-random-string
 
 Any Postgres works (Neon, Supabase, Render, local install). The schema is in [`server/src/db/schema.sql`](server/src/db/schema.sql).
 
+### Troubleshooting
+
+- **Port 4000 / 5173 already in use**: Wubbo is already running in another terminal. Stop it with `Ctrl + C` (only one `npm run dev` at a time).
+- **Local database will not open** (usually after the terminal was closed instead of stopped with `Ctrl + C`): the server moves the damaged `server/.pglite` folder aside as `server/.pglite-broken-<time>` and starts fresh with demo data. You can delete those folders. `npm run db:reset` also rebuilds everything from scratch.
+
 ## Deploying
 
 The API also serves the built React app, so it deploys as one Node service (Render, Railway, Fly.io and similar):

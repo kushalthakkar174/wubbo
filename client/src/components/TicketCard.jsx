@@ -11,14 +11,14 @@ export function TicketCard({ booking }) {
 
   return (
     <div className="relative mx-auto w-full max-w-[25rem] print:max-w-[22rem]">
-      <div className="overflow-hidden rounded-[1.75rem] border-2 border-onyx bg-ink-2 text-onyx shadow-hard-lg">
+      <div className="overflow-hidden rounded-[1.75rem] border border-line bg-ink-2 text-onyx shadow-hard-lg">
         {/* poster header */}
         <div className="relative h-44 overflow-hidden">
           <Poster poster={booking.poster} seed={booking.title} className="absolute inset-0 size-full" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
           <div className="absolute inset-x-0 top-0 flex items-center justify-between p-5">
-            <LogoMark className="size-7" />
-            <span className="rounded-full border-[1.5px] border-onyx bg-lime px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-onyx">
+            <LogoMark className="size-7" fill="var(--color-ink-2)" face="var(--color-onyx)" />
+            <span className="rounded-full bg-ink-2/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-onyx">
               {booking.category}
             </span>
           </div>
@@ -41,7 +41,7 @@ export function TicketCard({ booking }) {
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-onyx/50">{seats.length === 1 ? 'Seat' : `${seats.length} seats`}</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {seats.map((s) => (
-              <span key={s.seat} className="rounded-lg border-[1.5px] border-onyx bg-lime px-2.5 py-1 font-mono text-sm font-bold text-onyx">
+              <span key={s.seat} className="rounded-lg bg-onyx px-2.5 py-1 font-mono text-sm font-semibold text-ink-2">
                 {s.seat}
               </span>
             ))}
@@ -50,13 +50,13 @@ export function TicketCard({ booking }) {
 
         {/* perforation */}
         <div className="relative my-6 h-px">
-          <span className="absolute -left-[18px] -top-4 size-8 rounded-full border-2 border-onyx bg-ink" />
-          <span className="absolute -right-[18px] -top-4 size-8 rounded-full border-2 border-onyx bg-ink" />
+          <span className="absolute -left-[18px] -top-4 size-8 rounded-full border border-line-2 bg-ink" />
+          <span className="absolute -right-[18px] -top-4 size-8 rounded-full border border-line-2 bg-ink" />
           <span className="absolute inset-x-6 top-0 border-t-2 border-dashed border-onyx/25" />
         </div>
 
         <div className="flex items-center gap-5 px-6 pb-7">
-          <div className={`rounded-xl border-[1.5px] border-onyx bg-white p-2.5 ${cancelled ? 'opacity-25' : ''}`}>
+          <div className={`rounded-xl border border-line-2 bg-white p-2.5 ${cancelled ? 'opacity-25' : ''}`}>
             <QRCodeSVG value={`WUBBO:${booking.code}`} size={108} level="M" bgColor="#ffffff" fgColor="#0c0b10" />
           </div>
           <div className="min-w-0">

@@ -53,7 +53,7 @@ export default function CheckIn() {
         }}
         className="mt-8 flex gap-2"
       >
-        <label className="flex flex-1 items-center gap-3 rounded-full border-2 border-onyx bg-ink-2 px-5 focus-within:shadow-hard">
+        <label className="flex flex-1 items-center gap-3 rounded-full border border-line-2 bg-ink-2 px-5 focus-within:border-onyx/60">
           <ScanLine className="size-4 text-mute" />
           <input
             ref={input}
