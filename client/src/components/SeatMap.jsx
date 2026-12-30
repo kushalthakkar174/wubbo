@@ -1,6 +1,6 @@
 import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Check } from 'lucide-react';
+import { Check, MoveHorizontal } from 'lucide-react';
 import { money } from '../lib/format';
 
 /** Seat-tier colours: identity, so each tier also carries its name in the legend and tooltip. */
@@ -15,13 +15,25 @@ function SeatMapView({ layout, taken, selected, tiers, onToggle }) {
   const zoomRef = useRef(1);
   zoomRef.current = zoom;
 
-  // Shrink wide venues to fit the panel; below 60% keep that size and let it scroll sideways instead.
+  // Shrink wide venues to fit the panel on larger screens (down to 60%). On phones seats keep a
+  // finger-sized tap target instead and the map scrolls sideways, opening centred on the stage.
+  const [overflows, setOverflows] = useState(false);
+  const centred = useRef(false);
   useLayoutEffect(() => {
     const fit = () => {
-      if (!frame.current || !grid.current) return;
+      const f = frame.current;
+      if (!f || !grid.current) return;
       // rendered width divided by the zoom already applied = the map's natural width
       const natural = grid.current.getBoundingClientRect().width / zoomRef.current;
-      setZoom(Math.max(0.6, Math.min(1, (frame.current.clientWidth - 8) / natural)));
+      const minZoom = f.clientWidth < 600 ? 1 : 0.6;
+      const next = Math.max(minZoom, Math.min(1, (f.clientWidth - 8) / natural));
+      setZoom(next);
+      const wide = natural * next > f.clientWidth + 1;
+      setOverflows(wide);
+      if (wide && !centred.current) {
+        centred.current = true;
+        requestAnimationFrame(() => (f.scrollLeft = (f.scrollWidth - f.clientWidth) / 2));
+      }
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -114,6 +126,11 @@ function SeatMapView({ layout, taken, selected, tiers, onToggle }) {
             <span className="text-mute">{priceOf[hover.tier]?.label}</span>
             <span className="text-dim">/</span>
             <span className={hover.taken ? 'text-bad' : 'text-bone'}>{hover.taken ? 'Taken' : money(priceOf[hover.tier]?.price)}</span>
+          </span>
+        )}
+        {!hover && overflows && (
+          <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-dim">
+            <MoveHorizontal className="size-3.5" /> Swipe to see every seat
           </span>
         )}
       </div>

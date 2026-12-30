@@ -48,7 +48,7 @@ export function Navbar() {
     >
       <div
         className={`transition-[background-color,border-color,backdrop-filter] duration-500 ${
-          scrolled || open ? 'border-b border-line/80 bg-ink/75 backdrop-blur-xl' : 'border-b border-transparent'
+          open ? 'border-b border-line bg-ink shadow-hard-lg' : scrolled ? 'border-b border-line/80 bg-ink/75 backdrop-blur-xl' : 'border-b border-transparent'
         }`}
       >
         <nav className="shell flex h-16 items-center justify-between gap-6 sm:h-[4.5rem]">

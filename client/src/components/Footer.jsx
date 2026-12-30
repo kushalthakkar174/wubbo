@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { useLenis } from 'lenis/react';
 import { ArrowRight, ArrowUp } from 'lucide-react';
 import { LogoMark } from './Logo';
+import { useAuth } from '../lib/auth';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -31,6 +32,8 @@ const COLUMNS = [
     links: [
       ['My tickets', '/tickets'],
       ['Saved shows', '/saved'],
+    ],
+    guestLinks: [
       ['Sign in', '/login'],
       ['Create account', '/signup'],
     ],
@@ -39,6 +42,7 @@ const COLUMNS = [
 
 export function Footer() {
   const lenis = useLenis();
+  const { user } = useAuth();
   const toTop = () => (lenis ? lenis.scrollTo(0, { duration: 1.8 }) : window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   return (
@@ -78,7 +82,7 @@ export function Footer() {
             <div key={col.title}>
               <p className="eyebrow mb-5">{col.title}</p>
               <ul className="flex flex-col gap-3">
-                {col.links.map(([label, to]) => (
+                {[...col.links, ...(user ? [] : col.guestLinks ?? [])].map(([label, to]) => (
                   <li key={to}>
                     <Link to={to} className="group relative inline-block text-sm text-onyx/80 transition-colors duration-300 hover:text-onyx">
                       {label}
@@ -109,7 +113,7 @@ export function Footer() {
               shown: { y: '0%', transition: { duration: 1.1, delay: i * 0.06, ease: EASE } },
             }}
             whileHover={{ y: -10, transition: { duration: 0.4, ease: EASE } }}
-            className={`display inline-block cursor-default pb-[0.04em] text-[25vw] leading-[0.8] tracking-[-0.06em] lg:text-[19rem] ${
+            className={`display inline-block cursor-default pb-[0.04em] text-[19vw] leading-[0.8] tracking-[-0.06em] lg:text-[19rem] ${
               ch === '.' ? 'text-flare' : 'text-onyx'
             }`}
           >
