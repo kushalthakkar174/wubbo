@@ -130,5 +130,3 @@ server/
 ---
 
 All venues, artists and shows in the demo data are fictional. Payments are simulated and no card details are collected.
-"# wubbo" 
-"# wubbo" 
